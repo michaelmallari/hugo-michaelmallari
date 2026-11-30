@@ -138,10 +138,15 @@
 
 
 
-		<script src="{{ "js/functions.min.js" | absURL }}"></script>
-		{{ if .IsHome }}<script src="{{ "js/posts-sticky.min.js" | absURL }}"></script>
-		{{ else if .IsSection }}<script src="{{ "js/posts-category.min.js" | absURL }}"></script>
-		{{ end }}
+		{{- $scripts := slice "js/functions.js" }}
+		{{- if .IsHome }}{{ $scripts = $scripts | append "js/posts-sticky.js" }}
+		{{- else if .IsSection }}{{ $scripts = $scripts | append "js/posts-category.js" }}{{ end }}
+		{{- range $scripts }}
+		{{- $opts := dict "target" "es2020" "minify" (not hugo.IsServer) }}
+		{{- if hugo.IsServer }}{{ $opts = merge $opts (dict "sourceMap" "inline") }}{{ end }}
+		{{- $js := resources.Get . | js.Build $opts | fingerprint }}
+		<script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>
+		{{- end }}
 		<script>
 			// Aside feed: params.asideUrl (any RSS URL; cross-site feeds need CORS), else this site's feed.
 			// Shows 4 random items.

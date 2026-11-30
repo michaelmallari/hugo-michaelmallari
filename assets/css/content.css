@@ -28,7 +28,7 @@ body#home #content #masthead {
 #content #masthead h1 {
 	color: var(--color-white);
 }
-// #content-body *,
+/* #content-body *, */
 #content #masthead p {
 	font-family: var(--font-sans-serif);
 	color: var(--color-gray-light);
@@ -523,10 +523,3 @@ color: var(--color-gray-dark);
 		line-height: 1rem;
 	}
 }
-
-
-
-
-@import '_content-posts-category.less';
-@import '_content-posts-tag.less';
-@import '_content-posts-sticky.less';

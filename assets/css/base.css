@@ -21,21 +21,21 @@ PMS 5445 C #b7c9d3 (RGB: 183, 201, 211)
 
 
 :root {
-	--color-orange: #eb3300; // PMS 2028 C
-	--color-orange-dark: #ca3604; // PMS 2349 C
-	--color-orange-light: #ff7f41; // PMS 164 C
+	--color-orange: #eb3300; /* PMS 2028 C */
+	--color-orange-dark: #ca3604; /* PMS 2349 C */
+	--color-orange-light: #ff7f41; /* PMS 164 C */
 
-	--color-blue: #00a6c8; // PMS 3551 C
-	--color-blue-dark: #00587c; // PMS 308 C
-	--color-blue-light: #3ccbda; // PMS 2226 C
+	--color-blue: #00a6c8; /* PMS 3551 C */
+	--color-blue-dark: #00587c; /* PMS 308 C */
+	--color-blue-light: #3ccbda; /* PMS 2226 C */
 
-	--color-green: #4cae04; // PMS 3501 C
-	--color-green-dark: #257226; // PMS 2273 C
-	--color-green-light: #a7e163; // PMS 2283 C
+	--color-green: #4cae04; /* PMS 3501 C */
+	--color-green-dark: #257226; /* PMS 2273 C */
+	--color-green-light: #a7e163; /* PMS 2283 C */
 
-	--color-gray-dark: #1d252d; // PMS 433 C
-	--color-gray-medium: #5b6770; // PMS 431 C
-	--color-gray-light: #b7c9d3; // 5445 C
+	--color-gray-dark: #1d252d; /* PMS 433 C */
+	--color-gray-medium: #5b6770; /* PMS 431 C */
+	--color-gray-light: #b7c9d3; /* PMS 5445 C */
 
 	--color-highlighter: #fdff32;
 
@@ -47,10 +47,6 @@ PMS 5445 C #b7c9d3 (RGB: 183, 201, 211)
 }
 
 
-@import url(https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700|Martel:200,300,400,700|Overpass+Mono:400,600,700);
-// @import url(https://use.fontawesome.com/releases/v5.5.0/css/all.css);
-// @import url(https://use.fontawesome.com/releases/v6.4.2/css/all.css);
-@import url(https://use.fontawesome.com/releases/v6.7.2/css/all.css);
 .fa-hugging-face {
 	aspect-ratio: 1 / 1;
 	background: url('/img/icon-huggingface.svg') 0% 120% no-repeat;
@@ -120,7 +116,7 @@ h1 {
 	color: var(--color-white);
 	font-size: 1.52rem;
 	letter-spacing: 0px !important;
-	line-height: 2.28rem;  // Font size * 1.5
+	line-height: 2.28rem;  /* Font size * 1.5 */
 	margin: 0px;
 }
 h2,
@@ -134,14 +130,14 @@ h3 > span {
 }
 h2 {
 	font-size: 1.28rem;
-	line-height: 1.92rem;  // Font size * 1.5
+	line-height: 1.92rem;  /* Font size * 1.5 */
 }
 #content-body > .container h2 {
 	margin: 3rem 0rem 1.92rem 0rem !important;
 }
 h3 {
 	font-size: 1.04rem;
-	line-height: 1.56rem;  // Font size * 1.5
+	line-height: 1.56rem;  /* Font size * 1.5 */
 }
 #content-body > .container h3 {
 	margin: 0rem 0rem 1.56rem 0rem !important;
@@ -151,17 +147,17 @@ h4 > span,
 h5,
 h5 > span {
 	font-family: var(--font-sans-serif);
-	// color: var(--color-green-dark);
+	/* color: var(--color-green-dark); */
 	letter-spacing: 0px !important;
 }
 #content-body > .container h4 {
 	font-size: 1.04rem;
-	line-height: 1.56rem;  // Font size * 1.5
+	line-height: 1.56rem;  /* Font size * 1.5 */
 	margin: 0rem 0rem 1.56rem 0rem;
 }
 #content-body > .container h5 {
 	font-size: 0.88rem;
-	line-height: 1.32rem;  // Font size * 1.5
+	line-height: 1.32rem;  /* Font size * 1.5 */
 	margin: 0rem 0rem 1.32rem 0rem;
 }
 p,
@@ -651,10 +647,3 @@ html.nav-open body {
 		font-size: 39px;
 	}
 }
-
-
-
-
-@import "_header.less";
-@import "_footer.less";
-@import "_content.less";

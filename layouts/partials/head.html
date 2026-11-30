@@ -36,7 +36,8 @@
 		<meta name="twitter:image" content="{{ $imageURL }}" />
 
 
-		<link type="text/css" rel="stylesheet" href="{{ "css/styles.min.css" | absURL }}" crossorigin />
+{{- $css := resources.Get "css/main.css" | css.Build (dict "minify" true "externals" (slice "/img/*")) | fingerprint }}
+		<link type="text/css" rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}" crossorigin />
 		<link type="text/css" rel="stylesheet" href="{{ "js/highlight/styles/solarized-dark.css" | absURL }}" crossorigin />
 {{- /* KaTeX styles only on pages whose math was rendered by
       _markup/render-passthrough.html. .WordCount forces the content to render

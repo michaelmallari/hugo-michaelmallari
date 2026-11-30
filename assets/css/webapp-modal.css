@@ -1,6 +1,6 @@
 /*
- * Web app modal (partials/webapp-modal.html). Plain CSS processed by Hugo, so
- * it is separate from the hand-compiled LESS in _precompiled-src/.
+ * Web app modal (partials/webapp-modal.html). Plain CSS processed by Hugo,
+ * separate from the main stylesheet bundle (css/main.css).
  * Uses the theme's :root variables, with fallbacks.
  */
 
