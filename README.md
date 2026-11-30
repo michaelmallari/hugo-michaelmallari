@@ -6,11 +6,40 @@ Hugo theme for computer science & data science blogs. Supports Julia, Python, R,
 
 * Responsive web design
 * Custom CSS (native CSS, bundled by Hugo `css.Build`)
-* Custom JavaScript/jQuery
+* Custom JavaScript (vanilla, bundled by Hugo `js.Build`)
 * Font Awesome iconography
 * RSS feed from external source(s)
-* Compatible with Hugo 0.80.0 and above
+* Requires Hugo 0.158.0 or above (`css.Build`)
 * **Requires customization**; not tested against [https://github.com/gohugoio/HugoBasicExample](https://github.com/gohugoio/HugoBasicExample)
+
+## Media query breakpoints:
+
+Widths are in px. Each breakpoint is a pair: `max-width: N` and `min-width: N+1`. The minimum supported width is 320 (`body { min-width: 320px }` in `base.css`); styles outside a media query apply at every width.
+
+| Breakpoint | Notes |
+|---|---|
+| 374 / 375 | iPhone 4, 5, SE (≤374) and iPhone 6/7/8, X (375+) |
+| 389 / 390 | iPhone 12 Pro (390+) |
+| 413 / 414 | iPhone 6+/7+/8+, XR (414+) |
+| 429 / 430 | iPhone 14 Pro Max (430+) |
+| 506 / 507 | Post cards: natural height up to 506, square from 507 (also in `assets/js/`) |
+| 550 / 551 | Tablet-range steps |
+| 677 / 678 | Tablet-range steps; scroll banner threshold in JS |
+| 767 / 768 | Tablet-range steps |
+| 819 / 820 | Tablet-range steps |
+| 980 / 981 | Narrow to wide layout; the aside is sized from 981 (also in `assets/js/`) |
+| 1023 / 1024 | Desktop |
+| 1111 / 1112 | Off-canvas menu up to 1111, regular navigation from 1112 (also in `assets/js/`) |
+
+The root font size steps with width across these breakpoints (`base.css`). Some breakpoints have empty placeholder rules.
+
+Single `max-width` queries: 600 and 991 (`head.html`).
+
+Large screens (`min-width`, root font size scales up): 1200, 1366, 1400, 1600, 1800, 1920, 2000, 2200, 2400, 2600, 2800, 3000.
+
+Also: `prefers-reduced-motion: reduce`.
+
+The JavaScript hard-codes some of these widths (506/507, 677, 980/981, 1111/1112 in `assets/js/`). Keep the CSS and JS in step when changing them.
 
 ## Theme used for the following blogs:
 
