@@ -90,16 +90,17 @@
 	background: var(--color-white);
 	text-align: center;
 }
-#footer #brands li img {
+#footer #brands li .brand-logo {
+	display: inline-block;
+	background: no-repeat center / contain;
 	filter: grayscale(100);
 	-moz-transition: filter 0.24s ease;
 		-webkit-transition: filter 0.24s ease;
 		-o-transition: filter 0.24s ease;
 		-ms-transition: filter 0.24s ease;
 		transition: filter 0.24s ease;
-	width: auto;
 }
-#footer #brands li:hover img {
+#footer #brands li:hover .brand-logo {
 	filter: none;
 }
 
@@ -483,3 +484,18 @@ body#landing #footer #handcrafted {
 @media (min-width: 1112px) {
 
 }
+
+/* Brand logos are CSS backgrounds, not <img>, so image search does not index them.
+   Each logo sets its image and its pixel aspect ratio, so the width follows the height. */
+.logo-amex      { background-image: url("/img/logo-amex.png");      aspect-ratio: 1200 / 1198; }
+.logo-schwab    { background-image: url("/img/logo-schwab.png");    aspect-ratio: 480 / 480; }
+.logo-discovery { background-image: url("/img/logo-discovery.png"); aspect-ratio: 372 / 120; }
+.logo-gap       { background-image: url("/img/logo-gap.png");       aspect-ratio: 150 / 150; }
+.logo-hasbro    { background-image: url("/img/logo-hasbro.png");    aspect-ratio: 958 / 1048; }
+.logo-lincoln   { background-image: url("/img/logo-lincoln.png");   aspect-ratio: 308 / 100; }
+.logo-marriott  { background-image: url("/img/logo-marriott.png");  aspect-ratio: 414 / 150; }
+.logo-marvel    { background-image: url("/img/logo-marvel.png");    aspect-ratio: 196 / 110; }
+.logo-nasdaq    { background-image: url("/img/logo-nasdaq.png");    aspect-ratio: 279 / 110; }
+.logo-polo      { background-image: url("/img/logo-polo.png");      aspect-ratio: 425 / 100; }
+.logo-verizon   { background-image: url("/img/logo-verizon-2.png"); aspect-ratio: 2560 / 709; }
+.logo-yahoo     { background-image: url("/img/logo-yahoo.png");     aspect-ratio: 1600 / 443; }
