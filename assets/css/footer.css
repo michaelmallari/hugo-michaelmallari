@@ -150,7 +150,7 @@
 
 
 #footer #badges ul {
-	display: display;
+	display: block;
 	list-style: none;
 	margin: 0rem 0rem 0.8rem 0rem;
 	padding: 0rem;
@@ -501,3 +501,14 @@ body#landing #footer #handcrafted {
 .logo-polo      { background-image: url("/img/logo-polo.png");      aspect-ratio: 425 / 100; }
 .logo-verizon   { background-image: url("/img/logo-verizon-2.png"); aspect-ratio: 2560 / 709; }
 .logo-yahoo     { background-image: url("/img/logo-yahoo.png");     aspect-ratio: 1600 / 443; }
+
+/* Badges: on phones and tablets (up to 980px) the list is only five badges wide,
+   so the browser wraps them into rows of five. Desktop keeps natural wrapping.
+   Each badge is 2.4rem high and square, plus 0.2rem margin each side: five is about 14rem. */
+@media (max-width: 980px) {
+	#footer #badges ul {
+		max-width: 16rem;
+		margin-left: auto;
+		margin-right: auto;
+	}
+}
