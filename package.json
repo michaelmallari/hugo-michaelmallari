@@ -1,0 +1,11 @@
+{
+  "name": "hugo-michaelmallari",
+  "private": true,
+  "description": "Dev-only tooling for the hugo-michaelmallari theme. Hugo compiles the TypeScript; these scripts only type-check it.",
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "~5.9.0"
+  }
+}

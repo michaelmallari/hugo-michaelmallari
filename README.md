@@ -6,7 +6,7 @@ Hugo theme for computer science & data science blogs. Supports Julia, Python, R,
 
 * Responsive web design
 * Custom CSS (native CSS, bundled by Hugo `css.Build`)
-* Custom JavaScript (vanilla, bundled by Hugo `js.Build`)
+* Custom TypeScript (bundled by Hugo `js.Build`; type-checked with `just typecheck`, which needs Node. Hugo itself needs no Node.)
 * Font Awesome iconography
 * RSS feed from external source(s)
 * Requires Hugo 0.158.0 or above (`css.Build`)

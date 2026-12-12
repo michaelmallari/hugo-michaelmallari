@@ -13,6 +13,6 @@
 				<div id="aside">
 					<div class="container">
 						<span class="category">{{ with .Site.Params.aside }}{{ . }}{{ end }}</span>
-						<ul id="aside-posts-recent"></ul>
+						<ul id="aside-posts-recent" data-feed="{{ .Site.Params.asideUrl | default "/index.xml" }}" data-utm="{{ default "utm_source=michaelmallari.bitbucket.io&utm_medium=microsite&utm_campaign=aside" (partial "utm-url.html" (dict "content" "aside")) }}"></ul>
 					</div>
 				</div>
