@@ -1,15 +1,7 @@
 
 {{- partial "footer-content.html" . -}}
 
-{{ if .IsHome | or .IsSection | or .IsNode }}
-
 			</main>
-
-{{ else }}
-
-			</article>
-
-{{ end }}
 
 
 			<footer id="footer">
@@ -88,7 +80,7 @@
 							{{ if ge (len .) 2 }}
 								{{ $cta := index . 1 }}
 								{{ with $cta.url }}
-								<span id="hello">{{ $cta.preCopy }} <a href="{{ . }}" target="_blank" rel="noopener">{{ $cta.copy }}</a></span>
+								<span id="hello">{{ $cta.preCopy }} <a href="{{ . }}" target="_blank" rel="noopener">{{ $cta.copy }}<span class="sr-only"> (opens in a new tab)</span></a></span>
 								{{ end }}
 							{{ end }}
 						{{ end }}
@@ -104,7 +96,7 @@
 							{{- range . }}
 							{{- /* url is optional: without it the badge is a plain image */}}
 							{{- if .url }}
-							<li><a href="{{ .url }}" target="_blank" rel="noopener"><img src="{{ .image | absURL }}" alt="{{ .title }}" title="{{ .title }}"></a></li>
+							<li><a href="{{ .url }}" target="_blank" rel="noopener"><img src="{{ .image | absURL }}" alt="{{ .title }}" title="{{ .title }}"><span class="sr-only"> (opens in a new tab)</span></a></li>
 							{{- else }}
 							<li><img src="{{ .image | absURL }}" alt="{{ .title }}" title="{{ .title }}"></li>
 							{{- end }}
@@ -165,12 +157,23 @@
 							const j = Math.floor(Math.random() * (i + 1));
 							[items[i], items[j]] = [items[j], items[i]];
 						}
-						const html = items.slice(0, 4).map(el => {
+						// Feed text is set with textContent and the href is validated, so feed
+						// content can never inject markup or a javascript: URL into the page.
+						const lis = [];
+						items.slice(0, 4).forEach(el => {
 							const originalUrl = el.querySelector("link").textContent;
 							const updatedUrl = originalUrl.replace("https://michaelmallari.bitbucket.io/case-study/", "https://michaelmallari.substack.com/p/");
-							return `<li><a href="${updatedUrl}${updatedUrl.includes("?") ? "&" : "?"}${utmQuery}">${el.querySelector("title").innerHTML}</a></li>`;
-						}).join("");
-						list.insertAdjacentHTML("afterbegin", html);
+							let url;
+							try { url = new URL(`${updatedUrl}${updatedUrl.includes("?") ? "&" : "?"}${utmQuery}`, location.href); } catch (e) { return; }
+							if (url.protocol !== "https:" && url.protocol !== "http:") return;
+							const a = document.createElement("a");
+							a.href = url.href;
+							a.textContent = el.querySelector("title").textContent;
+							const li = document.createElement("li");
+							li.appendChild(a);
+							lis.push(li);
+						});
+						list.prepend(...lis);
 					})
 					.catch(() => {});  // feed unavailable: leave the list empty
 			})();

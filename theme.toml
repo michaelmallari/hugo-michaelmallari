@@ -8,7 +8,7 @@ description = "Hugo theme for computer science & data science blogs. Supports Ju
 homepage = "https://github.com/michaelmallari/hugo-michaelmallari"
 tags = ["blog", "computer science", "data science", "responsive web design", "hugo"]
 features = []
-min_version = "0.89.4"
+min_version = "0.158.0"
 
 [author]
 name = "Michael Mallari"
