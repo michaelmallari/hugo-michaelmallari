@@ -92,7 +92,9 @@
 }
 #footer #brands li .brand-logo {
 	display: inline-block;
-	background: no-repeat center / contain;
+	background-repeat: no-repeat;
+	background-position: center;
+	background-size: contain;
 	filter: grayscale(100);
 	-moz-transition: filter 0.24s ease;
 		-webkit-transition: filter 0.24s ease;
