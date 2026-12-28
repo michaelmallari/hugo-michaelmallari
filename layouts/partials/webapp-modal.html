@@ -19,17 +19,18 @@
 {{- if and (.Page.Store.Get "webappAuth") (not site.Params.webapp) -}}
 	{{- errorf "The `webapp` shortcode is used on %s, but [params.webapp] is missing from the site config." .Page.RelPermalink -}}
 {{- end -}}
-{{- with site.Params.webapp | default dict -}}
-	{{- $api := .apiBaseUrl -}}
-	{{- if and hugo.IsServer .apiBaseUrlDev }}{{ $api = .apiBaseUrlDev }}{{ end -}}
+{{- /* Public web apps need no [params.webapp], so this may be empty. */ -}}
+{{- $cfg := site.Params.webapp | default dict -}}
+	{{- $api := $cfg.apiBaseUrl -}}
+	{{- if and hugo.IsServer $cfg.apiBaseUrlDev }}{{ $api = $cfg.apiBaseUrlDev }}{{ end -}}
 	{{- $providers := slice -}}
-	{{- range .providers | default (slice (dict "label" "Continue with email")) -}}
+	{{- range $cfg.providers | default (slice (dict "label" "Continue with email")) -}}
 		{{- $providers = $providers | append (dict "label" .label "domainHint" (.domainhint | default "")) -}}
 	{{- end -}}
 	{{- $params := dict
-		"tenantSubdomain" .tenantSubdomain
-		"clientId" .clientId
-		"apiScope" .apiScope
+		"tenantSubdomain" $cfg.tenantSubdomain
+		"clientId" $cfg.clientId
+		"apiScope" $cfg.apiScope
 		"apiBaseUrl" (strings.TrimSuffix "/" $api)
 		"redirectUri" ("auth-redirect.html" | absURL)
 		"providers" $providers
@@ -40,4 +41,3 @@
 	{{- if hugo.IsServer }}{{ $opts = merge $opts (dict "sourceMap" "inline") }}{{ end -}}
 	{{- $js := resources.Get "js/webapp-modal.ts" | js.Build $opts | fingerprint -}}
 		<script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
-{{- end -}}
