@@ -4,6 +4,25 @@
  * Uses the theme's :root variables, with fallbacks.
  */
 
+/* ---------- Material Design 3 color tokens, for web apps inside the modal only ---------- */
+.webapp-modal__body {
+	--md-sys-color-primary: var(--color-orange-dark, #ca3604);
+	--md-sys-color-on-primary: var(--color-white, #fff);
+	--md-sys-color-secondary-container: var(--color-gray-light, #b7c9d3);
+	--md-sys-color-on-secondary-container: var(--color-gray-dark, #1d252d);
+	--md-sys-color-tertiary: var(--color-blue-dark, #00587c);
+	--md-sys-color-on-tertiary: var(--color-white, #fff);
+	--md-sys-color-surface: var(--color-white, #fff);
+	--md-sys-color-surface-container: var(--color-off-white, #f5f5f5);
+	--md-sys-color-on-surface: var(--color-gray-dark, #1d252d);
+	--md-sys-color-on-surface-variant: var(--color-gray-medium, #5b6770);
+	--md-sys-color-outline: var(--color-gray-medium, #5b6770);
+	--md-sys-color-outline-variant: var(--color-gray-light, #b7c9d3);
+	--md-sys-color-error: #ba1a1a; /* MD3 default: the palette has no red */
+	--md-ref-typeface-brand: var(--font-sans-serif, sans-serif);
+	--md-ref-typeface-plain: var(--font-sans-serif, sans-serif);
+}
+
 /* ---------- call to action in the post (shortcode `webapp`) ---------- */
 .webapp-cta {
 	align-items: center;
@@ -55,7 +74,7 @@ html.webapp-modal-open {
 	max-height: none;
 	max-width: none;
 	padding: 0;
-	width: min(100vw - 2rem, 1440px);
+	width: 90vw; /* phones and tablets */
 }
 .webapp-modal[open] {
 	display: flex;
@@ -64,11 +83,9 @@ html.webapp-modal-open {
 .webapp-modal::backdrop {
 	background: rgba(29, 37, 45, 0.75);
 }
-@media (max-width: 600px) {
+@media (min-width: 1025px) {
 	.webapp-modal {
-		border-radius: 0;
-		height: 100dvh;
-		width: 100vw;
+		width: min(80vw, 1336px); /* desktops */
 	}
 }
 
@@ -104,11 +121,10 @@ html.webapp-modal-open {
 .webapp-modal__link {
 	background: none;
 	border: 0;
-	color: var(--color-blue-dark, #00587c);
 	cursor: pointer;
 	font: inherit;
 	padding: 0.25rem;
-	text-decoration: underline;
+	text-decoration-line: underline; /* colors and style: the link rules in base.css */
 }
 .webapp-modal__close {
 	background: none;

@@ -1,11 +1,14 @@
 {
   "name": "hugo-michaelmallari",
   "private": true,
-  "description": "Dev-only tooling for the hugo-michaelmallari theme. Hugo compiles the TypeScript; these scripts only type-check it.",
+  "description": "Dev-only tooling for the hugo-michaelmallari theme. Hugo compiles the TypeScript; these scripts type-check it and rebuild vendored libraries.",
   "scripts": {
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "vendor:md": "esbuild vendor/md-web.js --bundle --minify --format=esm --legal-comments=eof --outfile=static/js/md-web.min.js"
   },
   "devDependencies": {
+    "@material/web": "2.5.0",
+    "esbuild": "0.28.2",
     "typescript": "~5.9.0"
   }
 }

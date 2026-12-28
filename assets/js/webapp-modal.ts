@@ -44,6 +44,8 @@ export interface WebAppContext {
   slug: string;
   user: Me | null; // null in a public web app
   apiBaseUrl: string;
+  /** The shortcode's `link`, tagged for this post (public web apps). */
+  linkUrl?: string;
   /** A fresh access token for the backend (renewed silently by MSAL). */
   getToken: () => Promise<string>;
 }
@@ -142,7 +144,7 @@ let accountName: HTMLElement;
 let panel: HTMLElement;
 let appEl: HTMLElement;
 
-let current: { slug: string; src: string; api: string; trigger: HTMLElement; unmount: Unmount | null } | null = null;
+let current: { slug: string; src: string; api: string; link: string; trigger: HTMLElement; unmount: Unmount | null } | null = null;
 let run = 0; // bumped on close / restart so stale async work stops touching the DOM
 
 function buildDialog(): void {
@@ -234,8 +236,8 @@ async function start(): Promise<void> {
   const myRun = ++run;
   if (current?.src) {
     showAccount(null);
-    const { slug, src, api } = current;
-    return mountApp(src, { slug, user: null, apiBaseUrl: api, getToken: () => Promise.reject(new SignInRequired()) }, myRun);
+    const { slug, src, api, link } = current;
+    return mountApp(src, { slug, user: null, apiBaseUrl: api, linkUrl: link, getToken: () => Promise.reject(new SignInRequired()) }, myRun);
   }
   renderLoading("Checking sign-in…");
   let pca: Pca;
@@ -346,8 +348,8 @@ async function onSignOut(): Promise<void> {
 
 function open(trigger: HTMLElement): void {
   buildDialog();
-  const { webappSlug = "", webappSrc = "", webappApi = "" } = trigger.dataset;
-  current = { slug: webappSlug, src: webappSrc, api: webappApi, trigger, unmount: null };
+  const { webappSlug = "", webappSrc = "", webappApi = "", webappLink = "" } = trigger.dataset;
+  current = { slug: webappSlug, src: webappSrc, api: webappApi, link: webappLink, trigger, unmount: null };
   titleEl.textContent = trigger.dataset.webappTitle || document.title;
   document.documentElement.classList.add("webapp-modal-open");
   dialog.showModal();
