@@ -7,6 +7,8 @@
     "vendor:md": "esbuild vendor/md-web.js --bundle --minify --format=esm --legal-comments=eof --outfile=static/js/md-web.min.js"
   },
   "devDependencies": {
+    "@material/web": "2.5.0",
+    "esbuild": "0.28.2",
     "typescript": "~5.9.0"
   }
 }
