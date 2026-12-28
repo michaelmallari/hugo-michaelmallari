@@ -110,7 +110,7 @@
 
 				<section id="handcrafted">
 					<div class="container">
-						<p>{{ if .Site.Params.footer.architecture }}{{ .Site.Params.footer.architecture }}{{ end }} <br /><strong>Designed and built by Michael&nbsp;Mallari.</strong></p>
+						<p>{{ with .Site.Params.footer.architecture }}{{ . | markdownify }}{{ end }} <br /><strong>Designed and built by Michael&nbsp;Mallari.</strong></p>
 					</div>
 				</section>
 			</footer>
