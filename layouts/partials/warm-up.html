@@ -1,0 +1,6 @@
+{{- /* Pings params.warmUp once the page has loaded (assets/js/warm-up.ts). */ -}}
+{{- with site.Params.warmUp -}}
+	{{- $opts := dict "defines" (dict "WARM_UP_URL" (jsonify .)) "target" "es2020" "format" "iife" "minify" (not hugo.IsServer) -}}
+	{{- $js := resources.Get "js/warm-up.ts" | js.Build $opts | resources.Copy "js/warm-up.js" | fingerprint -}}
+	<script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
+{{- end -}}

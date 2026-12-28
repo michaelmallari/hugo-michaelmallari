@@ -51,3 +51,7 @@ The JavaScript hard-codes some of these widths (506/507, 677, 980/981, 1111/1112
   [**Applied AI Engineering by Michael Mallari, MS, MBA** (www.michaelmallari.com)](https://www.michaelmallari.com)
 * <sub>BUILT ON WORKING AI: PRODUCTS PEOPLE WANT</sub><br>
   [**AI-First Technical Product Management by Michael Mallari, MS, MBA** (michaelmallari.bitbucket.io)](https://michaelmallari.bitbucket.io)
+
+## Warm-up ping
+
+For a site whose web apps call a server that sleeps when idle, set `params.warmUp` to a cheap GET URL. Every page then requests it in the background, at most once every four minutes per reader. The URL must allow the site's origin (CORS).

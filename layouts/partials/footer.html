@@ -142,5 +142,6 @@
 		{{- if .Store.Get "webapp" }}
 		{{- partial "webapp-modal.html" . }}
 		{{- end }}
+		{{- partial "warm-up.html" . }}
 		<script src="{{ "js/highlight/highlight.pack.js" | absURL }}" crossorigin></script>
 		<script>hljs.highlightAll();</script>
