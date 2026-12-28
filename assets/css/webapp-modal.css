@@ -213,3 +213,115 @@ html.webapp-modal-open {
 @media (prefers-reduced-motion: reduce) {
 	.webapp-modal__spinner { animation-duration: 3s; }
 }
+
+/* ---------- Material Design 3 outlined fields, for web apps inside the modal ----------
+ * <div class="md-field md-field--select"><select id="x">…</select><label for="x">Name</label></div>
+ * <div class="md-field"><input id="y"><label for="y">Name</label><span class="md-field__support">Hint</span></div>
+ */
+.webapp-modal__body .md-field {
+	flex: 1 1 180px;
+	min-width: 0;
+	position: relative;
+}
+.webapp-modal__body .md-field > label {
+	background: var(--md-sys-color-surface);
+	color: var(--md-sys-color-on-surface-variant);
+	font-size: 12px;
+	left: 12px;
+	line-height: 16px;
+	padding: 0 4px;
+	pointer-events: none;
+	position: absolute;
+	top: -8px; /* sits in the outline */
+}
+.webapp-modal__body .md-field > input,
+.webapp-modal__body .md-field > select {
+	background: transparent;
+	border: 1px solid var(--md-sys-color-outline);
+	border-radius: 4px;
+	box-sizing: border-box;
+	color: var(--md-sys-color-on-surface);
+	font: inherit;
+	font-size: 16px;
+	height: 56px;
+	margin: 0;
+	padding: 0 16px;
+	width: 100%;
+}
+.webapp-modal__body .md-field > input:hover,
+.webapp-modal__body .md-field > select:hover {
+	border-color: var(--md-sys-color-on-surface);
+}
+.webapp-modal__body .md-field > input:focus,
+.webapp-modal__body .md-field > select:focus {
+	border-color: var(--md-sys-color-primary);
+	outline: 2px solid var(--md-sys-color-primary);
+	outline-offset: -2px;
+}
+.webapp-modal__body .md-field:focus-within > label {
+	color: var(--md-sys-color-primary);
+}
+.webapp-modal__body .md-field > input[type="number"] {
+	appearance: textfield; /* MD3 text fields have no spinner; arrow keys still step */
+}
+.webapp-modal__body .md-field > input::-webkit-inner-spin-button {
+	appearance: none;
+	margin: 0;
+}
+.webapp-modal__body .md-field > select {
+	appearance: none;
+	padding-right: 48px;
+}
+.webapp-modal__body .md-field--select::after {
+	border-left: 5px solid transparent;
+	border-right: 5px solid transparent;
+	border-top: 5px solid var(--md-sys-color-on-surface-variant);
+	content: "";
+	pointer-events: none;
+	position: absolute;
+	right: 16px;
+	top: 26px;
+}
+.webapp-modal__body .md-field__support {
+	color: var(--md-sys-color-on-surface-variant);
+	display: block;
+	font-size: 12px;
+	line-height: 16px;
+	padding: 4px 16px 0;
+}
+/* The open list as an MD3 menu, where the browser can style it; elsewhere it stays the browser's own. */
+@supports (appearance: base-select) {
+	.webapp-modal__body .md-field > select,
+	.webapp-modal__body .md-field > select::picker(select) {
+		appearance: base-select;
+	}
+	.webapp-modal__body .md-field > select::picker-icon {
+		display: none;
+	}
+	.webapp-modal__body .md-field > select::picker(select) {
+		background: var(--md-sys-color-surface-container);
+		border: 0;
+		border-radius: 4px;
+		box-shadow: 0 2px 6px 2px rgba(0, 0, 0, 0.15), 0 1px 2px rgba(0, 0, 0, 0.3);
+		margin: 4px 0;
+		padding: 8px 0;
+	}
+	.webapp-modal__body .md-field option {
+		align-items: center;
+		color: var(--md-sys-color-on-surface);
+		cursor: pointer;
+		display: flex;
+		min-height: 48px;
+		padding: 0 16px;
+	}
+	.webapp-modal__body .md-field option:checked {
+		background: var(--md-sys-color-secondary-container);
+	}
+	.webapp-modal__body .md-field option:hover,
+	.webapp-modal__body .md-field option:focus-visible {
+		background: var(--md-sys-color-outline-variant);
+	}
+	.webapp-modal__body .md-field option::checkmark {
+		display: none;
+	}
+}
