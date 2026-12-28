@@ -180,7 +180,8 @@ p {
 	line-height: 1.6rem;
 	margin: 0rem 0rem 1.8rem 0rem;
 }
-a {
+a,
+.webapp-modal__link {
 	color: var(--color-orange);
 	-moz-text-decoration-color: var(--color-gray-light);
 		-webkit-text-decoration-color: var(--color-gray-light);
@@ -190,7 +191,9 @@ a {
 		text-decoration-style: dotted;
 }
 a:hover,
-a:focus {
+a:focus,
+.webapp-modal__link:hover,
+.webapp-modal__link:focus {
 	color: var(--color-orange-light);
 	-moz-text-decoration-color: var(--color-orange-light);
 		-webkit-text-decoration-color: var(--color-orange-light);
