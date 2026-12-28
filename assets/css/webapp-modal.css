@@ -4,6 +4,23 @@
  * Uses the theme's :root variables, with fallbacks.
  */
 
+/* ---------- Material Design 3 color tokens, for web apps inside the modal only ---------- */
+.webapp-modal__body {
+	--md-sys-color-primary: var(--color-orange-dark, #ca3604);
+	--md-sys-color-on-primary: var(--color-white, #fff);
+	--md-sys-color-secondary-container: var(--color-gray-light, #b7c9d3);
+	--md-sys-color-on-secondary-container: var(--color-gray-dark, #1d252d);
+	--md-sys-color-tertiary: var(--color-blue-dark, #00587c);
+	--md-sys-color-on-tertiary: var(--color-white, #fff);
+	--md-sys-color-surface: var(--color-white, #fff);
+	--md-sys-color-surface-container: var(--color-off-white, #f5f5f5);
+	--md-sys-color-on-surface: var(--color-gray-dark, #1d252d);
+	--md-sys-color-on-surface-variant: var(--color-gray-medium, #5b6770);
+	--md-sys-color-outline: var(--color-gray-medium, #5b6770);
+	--md-sys-color-outline-variant: var(--color-gray-light, #b7c9d3);
+	--md-sys-color-error: #ba1a1a; /* MD3 default: the palette has no red */
+}
+
 /* ---------- call to action in the post (shortcode `webapp`) ---------- */
 .webapp-cta {
 	align-items: center;
