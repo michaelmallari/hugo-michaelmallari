@@ -72,7 +72,7 @@ html.webapp-modal-open {
 	max-height: none;
 	max-width: none;
 	padding: 0;
-	width: 90vw; /* phones; wider screens below */
+	width: 90vw; /* phones and tablets */
 }
 .webapp-modal[open] {
 	display: flex;
@@ -81,14 +81,9 @@ html.webapp-modal-open {
 .webapp-modal::backdrop {
 	background: rgba(29, 37, 45, 0.75);
 }
-@media (min-width: 601px) {
-	.webapp-modal {
-		width: 80vw; /* tablets */
-	}
-}
 @media (min-width: 1025px) {
 	.webapp-modal {
-		width: 70vw; /* desktops */
+		width: min(80vw, 1336px); /* desktops */
 	}
 }
 
