@@ -8,7 +8,10 @@
  *     → GET {apiBaseUrl}/me → pending | rejected | approved
  *     → approved: import({apiBaseUrl}/app/{slug}.js) and call its mount()
  *
- * Web app contract (served by the backend):
+ * A button with data-webapp-src is public: no sign-in, the module at that URL
+ * is mounted straight away with ctx.user = null.
+ *
+ * Web app contract:
  *   export function mount(el: HTMLElement, ctx: WebAppContext):
  *     void | (() => void) | Promise<void | (() => void)>   // optional unmount
  *
@@ -39,7 +42,7 @@ interface Me {
 
 export interface WebAppContext {
   slug: string;
-  user: Me;
+  user: Me | null; // null in a public web app
   apiBaseUrl: string;
   /** A fresh access token for the backend (renewed silently by MSAL). */
   getToken: () => Promise<string>;
@@ -54,7 +57,7 @@ const MSAL_SRC = "https://cdn.jsdelivr.net/npm/@azure/msal-browser@4.30.0/lib/ms
 const MSAL_SRI = "sha384-RGxxfG5yRS8DLU7ZJ8OoLhbV/BsJFHyPuMVHrTLbpj3t5Z15LnviJmaznKY/a7LZ";
 
 const cfg = params as unknown as Config;
-const scopes = [cfg.apiScope];
+const scopes = [cfg.apiScope]; // unused by public web apps
 
 // Minimal shape of the MSAL APIs we use (the CDN build has no types here).
 interface Account { name?: string; username: string }
@@ -139,7 +142,7 @@ let accountName: HTMLElement;
 let panel: HTMLElement;
 let appEl: HTMLElement;
 
-let current: { slug: string; trigger: HTMLElement; unmount: Unmount | null } | null = null;
+let current: { slug: string; src: string; api: string; trigger: HTMLElement; unmount: Unmount | null } | null = null;
 let run = 0; // bumped on close / restart so stale async work stops touching the DOM
 
 function buildDialog(): void {
@@ -229,6 +232,11 @@ function renderRejected(): void {
 
 async function start(): Promise<void> {
   const myRun = ++run;
+  if (current?.src) {
+    showAccount(null);
+    const { slug, src, api } = current;
+    return mountApp(src, { slug, user: null, apiBaseUrl: api, getToken: () => Promise.reject(new SignInRequired()) }, myRun);
+  }
   renderLoading("Checking sign-in…");
   let pca: Pca;
   try {
@@ -288,24 +296,25 @@ async function afterSignIn(pca: Pca, myRun: number): Promise<void> {
   }
   if (myRun !== run) return;
   showAccount(me);
-  if (me.status === "approved") return mountApp(pca, me, myRun);
+  if (me.status === "approved" && current) {
+    const { slug } = current;
+    const src = `${cfg.apiBaseUrl}/app/${encodeURIComponent(slug)}.js`;
+    return mountApp(src, { slug, user: me, apiBaseUrl: cfg.apiBaseUrl, getToken: () => getToken(pca) }, myRun);
+  }
   if (me.status === "rejected") return renderRejected();
   return renderPending(me);
 }
 
-async function mountApp(pca: Pca, me: Me, myRun: number): Promise<void> {
+async function mountApp(src: string, ctx: WebAppContext, myRun: number): Promise<void> {
   if (!current) return;
   renderLoading("Loading…");
-  const slug = current.slug;
   try {
-    const url = `${cfg.apiBaseUrl}/app/${encodeURIComponent(slug)}.js`;
-    const mod = await import(/* @vite-ignore */ url);
+    const mod = await import(/* @vite-ignore */ src);
     if (myRun !== run || !current) return;
     if (typeof mod.mount !== "function") throw new Error("This web app is missing its mount() function.");
     panel.hidden = true;
     appEl.hidden = false;
     appEl.replaceChildren();
-    const ctx: WebAppContext = { slug, user: me, apiBaseUrl: cfg.apiBaseUrl, getToken: () => getToken(pca) };
     const unmount = await mod.mount(appEl, ctx);
     if (myRun !== run) { if (typeof unmount === "function") unmount(); return; }
     current.unmount = typeof unmount === "function" ? unmount : null;
@@ -337,7 +346,8 @@ async function onSignOut(): Promise<void> {
 
 function open(trigger: HTMLElement): void {
   buildDialog();
-  current = { slug: trigger.dataset.webappSlug || "", trigger, unmount: null };
+  const { webappSlug = "", webappSrc = "", webappApi = "" } = trigger.dataset;
+  current = { slug: webappSlug, src: webappSrc, api: webappApi, trigger, unmount: null };
   titleEl.textContent = trigger.dataset.webappTitle || document.title;
   document.documentElement.classList.add("webapp-modal-open");
   dialog.showModal();
