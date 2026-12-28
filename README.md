@@ -59,3 +59,7 @@ For a site whose web apps call a server that sleeps when idle, set `params.warmU
 ## Material Design 3 in web apps
 
 Web apps in the modal use Google's [Material Web](https://github.com/material-components/material-web) components, never imitations. The bundle is built from `vendor/md-web.js` with `npm install && npm run vendor:md` into `static/js/md-web.min.js`, which is committed. Material Web is in maintenance mode, so the version is pinned.
+
+## UTM tags
+
+Tags come from `[params.utm]`; nothing is tagged under `hugo server`. In posts use `{{< utm-link url="…" placement="post-body" text="…" >}}`; `utm_content` gets the post's name. A web app gets its tagged link from `link="…"` on the `webapp` shortcode. `params.footer.architectureLink` (`text`, `url`, `content`) links words in the footer sentence.

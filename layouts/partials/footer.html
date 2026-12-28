@@ -110,7 +110,13 @@
 
 				<section id="handcrafted">
 					<div class="container">
-						<p>{{ with .Site.Params.footer.architecture }}{{ . | markdownify }}{{ end }} <br /><strong>Designed and built by Michael&nbsp;Mallari.</strong></p>
+						{{- /* params.footer.architectureLink (text, url, content) turns those words of the sentence into a tagged link. */}}
+						{{- $sentence := .Site.Params.footer.architecture | default "" | htmlEscape }}
+						{{- with .Site.Params.footer.architectureLink }}
+							{{- $a := printf `<a href="%s">%s</a>` (partial "utm-url.html" (dict "url" .url "content" .content) | htmlEscape) (htmlEscape .text) }}
+							{{- $sentence = replace $sentence (htmlEscape .text) $a 1 }}
+						{{- end }}
+						<p>{{ $sentence | safeHTML }} <br /><strong>Designed and built by Michael&nbsp;Mallari.</strong></p>
 					</div>
 				</section>
 			</footer>
@@ -119,7 +125,7 @@
 			<div class="container">
 				{{/* Persistent CTA (slides in on scroll). Set per site in params.banner (copy, cta, url); unset = the defaults below. */}}
 				{{ $banner := .Site.Params.banner | default dict }}
-				<p><a href="{{ $banner.url | default "https://michaelmallari.substack.com/subscribe?utm_source=michaelmallari.bitbucket.io&utm_medium=microsite&utm_campaign=banner&showWelcomeOnShare=true" }}"><span>{{ $banner.copy | default "Get new AI case studies sent to your inbox. Go from informed to first-mover&mdash;fast!" | safeHTML }}</span> <strong>{{ $banner.cta | default "Subscribe &#187;" | safeHTML }}</strong></a></p>
+				<p><a href="{{ $banner.url | default (partial "utm-url.html" (dict "url" "https://michaelmallari.substack.com/subscribe?showWelcomeOnShare=true" "content" "banner")) }}"><span>{{ $banner.copy | default "Get new AI case studies sent to your inbox. Go from informed to first-mover&mdash;fast!" | safeHTML }}</span> <strong>{{ $banner.cta | default "Subscribe &#187;" | safeHTML }}</strong></a></p>
 			</div>
 		</div>
 

@@ -9,7 +9,8 @@
     {{< webapp public="true" src="app.js" api="https://…" apiDev="http://localhost:…" >}}
 
   src is a file in the page bundle; api is handed to the app as ctx.apiBaseUrl
-  (apiDev replaces it under `hugo server`).
+  (apiDev replaces it under `hugo server`). link="https://…" is handed to the app as
+  ctx.linkUrl, tagged from params.utm with utm_content=<post>_webapp-source.
 
   In a Quarto .qmd, escape it with triple braces: {{{< webapp >}}}
   The modal script and styles load only on pages that use this shortcode
@@ -21,6 +22,11 @@
 {{- $public := eq (.Get "public") "true" -}}
 {{- $src := "" -}}
 {{- $api := .Get "api" | default "" -}}
+{{- $link := "" -}}
+{{- with .Get "link" -}}
+	{{- $post := $.Page.Params.slug | default $.Page.File.ContentBaseName -}}
+	{{- $link = partial "utm-url.html" (dict "url" . "content" (printf "%s_webapp-source" $post)) -}}
+{{- end -}}
 {{- if $public -}}
 	{{- with .Page.Resources.Get (.Get "src") -}}
 		{{- $src = .RelPermalink -}}
@@ -33,7 +39,7 @@
 {{- end -}}
 {{- .Page.Store.Set "webapp" true -}}
 <p class="webapp-cta">
-	<button type="button" class="webapp-open" data-webapp-slug="{{ $slug }}" data-webapp-title="{{ $title }}"{{ if $public }} data-webapp-src="{{ $src }}" data-webapp-api="{{ $api }}"{{ end }}>{{ $label }}</button>
+	<button type="button" class="webapp-open" data-webapp-slug="{{ $slug }}" data-webapp-title="{{ $title }}"{{ if $public }} data-webapp-src="{{ $src }}" data-webapp-api="{{ $api }}" data-webapp-link="{{ $link }}"{{ end }}>{{ $label }}</button>
 	{{- if not $public }}
 	<span class="webapp-cta__note">Free account required</span>
 	{{- end }}

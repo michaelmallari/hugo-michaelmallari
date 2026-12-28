@@ -33,7 +33,8 @@
         );
         let url: URL;
         try {
-          url = new URL(`${updatedUrl}${updatedUrl.includes('?') ? '&' : '?'}${utmQuery}`, location.href);
+          const query = utmQuery ? `${updatedUrl.includes('?') ? '&' : '?'}${utmQuery}` : '';
+          url = new URL(`${updatedUrl}${query}`, location.href);
         } catch {
           return;
         }

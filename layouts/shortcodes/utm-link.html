@@ -1,0 +1,11 @@
+{{- /*
+  A link in a post, tagged from params.utm, with the post's name in utm_content.
+
+    {{< utm-link url="https://…" placement="post-body" text="Link text" >}}
+
+  In a Quarto .qmd, escape it with triple braces.
+*/ -}}
+{{- $post := .Page.Params.slug | default .Page.File.ContentBaseName -}}
+{{- $url := partial "utm-url.html" (dict "url" (.Get "url") "content" (printf "%s_%s" $post (.Get "placement"))) -}}
+<a href="{{ $url }}">{{ .Get "text" }}</a>
+{{- /* no trailing newline: the link sits inside a sentence */ -}}

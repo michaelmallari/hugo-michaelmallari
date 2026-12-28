@@ -1,14 +1,14 @@
 {{- /*
-	Adds this site's UTM tags to a link the theme builds itself (today: the aside list, built in JavaScript).
-	Tags come from params.utm in the site's hugo.toml (source, medium, campaign); utm_content
-	names the placement on the page (e.g. aside) and is set by the caller.
-	Links written in hugo.toml (banner, footer CTAs) are used as written: tag them there.
+	Adds this site's UTM tags to a link. Tags come from params.utm in the site's hugo.toml
+	(source, medium, campaign); utm_content names the placement and is set by the caller.
+	Used by the aside list, the default banner, the footer sentence link and the utm-link and
+	webapp shortcodes. Links written in full in hugo.toml (banner, footer CTAs) are used as written.
 	Call: partial "utm-url.html" (dict "url" $url "content" "aside")
 	With "url" empty, returns only the query string (for links built in JavaScript).
-	params.utm unset: returns the URL unchanged ("" for the query string).
+	Untagged under `hugo server`, so your own test clicks aren't counted, and when params.utm is unset.
 */ -}}
 {{- $url := .url | default "" -}}
-{{- with site.Params.utm -}}
+{{- with and (not hugo.IsServer) site.Params.utm -}}
 	{{- $query := querify "utm_source" .source "utm_medium" .medium "utm_campaign" .campaign "utm_content" $.content -}}
 	{{- if $url -}}
 		{{- $url = printf "%s%s%s" $url (cond (strings.Contains $url "?") "&" "?") $query -}}
