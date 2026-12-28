@@ -55,3 +55,7 @@ The JavaScript hard-codes some of these widths (506/507, 677, 980/981, 1111/1112
 ## Warm-up ping
 
 For a site whose web apps call a server that sleeps when idle, set `params.warmUp` to a cheap GET URL. Every page then requests it in the background, at most once every four minutes per reader. The URL must allow the site's origin (CORS).
+
+## Material Design 3 in web apps
+
+Web apps in the modal use Google's [Material Web](https://github.com/material-components/material-web) components, never imitations. The bundle is built from `vendor/md-web.js` with `npm install && npm run vendor:md` into `static/js/md-web.min.js`, which is committed. Material Web is in maintenance mode, so the version is pinned.
