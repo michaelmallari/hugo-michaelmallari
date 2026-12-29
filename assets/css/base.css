@@ -28,6 +28,7 @@ PMS 5445 C #b7c9d3 (RGB: 183, 201, 211)
 	--color-blue: #00a6c8; /* PMS 3551 C */
 	--color-blue-dark: #00587c; /* PMS 308 C */
 	--color-blue-light: #3ccbda; /* PMS 2226 C */
+	--color-blue-columbia: #b9d9eb; /* PMS 290 C */
 
 	--color-green: #4cae04; /* PMS 3501 C */
 	--color-green-dark: #257226; /* PMS 2273 C */
@@ -45,9 +46,9 @@ PMS 5445 C #b7c9d3 (RGB: 183, 201, 211)
 	--color-off-white: #f5f5f5;
 
 	/* Chart series colors (D3). Use them in this order; a single series is --viz-1.
-	   Checked for color-blind separation on white. --viz-2 is faint on white, so
-	   label its marks or give a table. */
-	--viz-1: var(--color-orange);
+	   --viz-1 and --viz-2 are both blue and --viz-2 is faint on white, so label
+	   marks or give a table. */
+	--viz-1: var(--color-blue-dark);
 	--viz-2: var(--color-blue);
 	--viz-3: var(--color-purple);
 	--viz-4: var(--color-green-dark);
@@ -205,28 +206,82 @@ md-filled-button {
 md-filled-button.footer-cta {
 	--md-sys-color-primary: var(--color-orange);
 }
-/* Charts (D3): all SVG text is sans serif. "svg g" outranks the generic font d3 axes set */
+/* Charts (D3): all text is sans serif, inside the SVG and around it (readouts, captions).
+   "svg g" outranks the generic font d3 axes set */
 svg,
 svg g,
-svg text {
+svg text,
+figure:has(svg) p,
+figure:has(svg) li,
+figure:has(svg) figcaption {
 	font-family: var(--font-sans-serif);
 }
-/* Phones and tablets (below the 1112px desktop layout): charts and tables fill their container */
-@media (max-width: 1111px) {
-	#content-body figure {
-		margin-inline: 0;  /* browsers indent figures by 40px */
-	}
-	#content-body figure svg {
-		width: 100%;
-		height: auto;
-	}
-	/* Chart text stays 12px on screen however far the chart shrinks (functions.ts) */
-	#content-body figure svg text {
-		font-size: calc(12px * var(--svg-scale, 1));
-	}
-	#content-body table {
-		width: 100%;
-	}
+/* Charts and tables fill their container on every screen */
+#content-body figure {
+	margin-inline: 0;  /* browsers indent figures by 40px */
+}
+#content-body figure svg {
+	width: 100%;
+	height: auto;
+}
+/* Default chart ink: text, axes and axis labels. Inherited, so a series can set its own.
+   D3 axes draw with currentColor */
+#content-body figure:has(svg),
+#content-body figure:has(svg) p,
+#content-body figure:has(svg) li,
+#content-body figure:has(svg) figcaption,
+#content-body figure svg {
+	color: var(--color-gray-dark);
+}
+#content-body figure svg {
+	fill: var(--color-gray-dark);
+}
+/* Chart title and subtitle: a figcaption at the top of the figure */
+#content-body figcaption.chart-title {
+	text-align: left;
+	font-size: 0.64rem;
+	line-height: 1.5;
+	margin-bottom: 0.8rem;
+}
+#content-body .chart-title strong {
+	display: block;
+	font-size: 0.96rem;
+	font-weight: 700;
+}
+/* The rule under a chart title. Outranks .hr-major's width at every breakpoint */
+#content-body .chart-title .hr-major {
+	width: 10%;
+	height: 0.18rem;
+	margin: 0.8rem 0rem 0rem;
+}
+/* The live line under a chart, highlighted to draw the eye */
+#content-body .chart-readout {
+	background-color: var(--color-gray-light);
+	color: var(--color-gray-dark);
+	text-align: center;
+	padding: 0.35rem 0.8rem;
+	line-height: 1.4rem;
+	margin-top: 3rem;
+	margin-bottom: 0.4rem;
+}
+/* Slider: the unfilled part of the track */
+md-slider {
+	--md-slider-inactive-track-color: var(--color-gray-light);
+}
+/* A chart and its controls, readout and table share one panel */
+#content-body figure:has(svg) {
+	background-color: color-mix(in srgb, var(--color-blue-columbia) 50%, transparent);
+	padding: 1rem 1rem 1.6rem;  /* extra room under the controls */
+}
+#content-body figure:has(svg) > table:last-child {
+	margin-bottom: 0;
+}
+/* Chart text stays 12px on screen however far the chart shrinks (functions.ts) */
+#content-body figure svg text {
+	font-size: calc(12px * var(--svg-scale, 1));
+}
+#content-body table {
+	width: 100%;
 }
 /* Math (KaTeX). #content-body outranks KaTeX's stylesheet, which loads later */
 #content-body .katex {
@@ -669,12 +724,12 @@ html.nav-open body {
 }
 @media (min-width: 1366px) {
 	html {
-		font-size: 17.75px;
+		font-size: 18px;
 	}
 }
 @media (min-width: 1400px) {
 	html {
-		font-size: 18.25px;
+		font-size: 19px;
 	}
 }
 @media (min-width: 1600px) {
