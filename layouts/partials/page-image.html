@@ -4,6 +4,8 @@
 
   Front matter (each image value: a file in static/img/ or a full https:// URL):
     postImage:    main image: masthead background + post-card thumbnail.
+    image:        same as postImage.
+    imageSource:  same as postImageSrc; plain text is shown as written.
     ogImage:      social card only (og:image / twitter:image). Falls back to
                   postImage.
     postImageSrc: optional URL citing a stock image's source; shown as the photo
@@ -16,7 +18,7 @@
   Returns absolute URLs.
 */ -}}
 {{- $default := site.Params.defaultImage | default "og-julia-code.jpg" -}}
-{{- $own := .Params.postImage -}}
+{{- $own := .Params.postImage | default .Params.image -}}
 {{- $image := $own | default $default -}}
 {{- $socialDefault := cond (and .IsHome (not site.Params.defaultImage)) "og-michaelmallari-columbia.png" $default -}}
 {{- $social := .Params.ogImage | default $own | default $socialDefault -}}

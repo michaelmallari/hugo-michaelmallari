@@ -180,9 +180,68 @@ p {
 	line-height: 1.6rem;
 	margin: 0rem 0rem 1.8rem 0rem;
 }
+/* Google's Material Symbols (every icon), for <md-icon>name</md-icon>. The file
+   downloads only on pages that show one; "block" avoids flashing the icon's name */
+@font-face {
+	font-family: 'Material Symbols Outlined';
+	font-style: normal;
+	font-weight: 100 700;
+	font-display: block;
+	src: url("../fonts/material-symbols-outlined.woff2") format("woff2");
+}
+/* Material Design 3 filled button: radius and type as button.btn; color per use */
+md-filled-button {
+	--md-sys-color-on-primary: var(--color-white);
+	--md-filled-button-container-shape: 25em;
+	--md-filled-button-label-text-font: var(--font-sans-serif);
+	--md-filled-button-label-text-size: 0.8rem;
+	--md-filled-button-label-text-weight: 600;
+	--md-filled-button-leading-space: 1.64rem;
+	--md-filled-button-trailing-space: 1.64rem;
+	--md-filled-button-with-leading-icon-leading-space: 1.2rem;
+	--md-filled-button-with-leading-icon-trailing-space: 1.64rem;
+	letter-spacing: -0.008rem;
+}
+md-filled-button.footer-cta {
+	--md-sys-color-primary: var(--color-orange);
+}
+/* Charts (D3): all SVG text is sans serif. "svg g" outranks the generic font d3 axes set */
+svg,
+svg g,
+svg text {
+	font-family: var(--font-sans-serif);
+}
+/* Phones and tablets (below the 1112px desktop layout): charts and tables fill their container */
+@media (max-width: 1111px) {
+	#content-body figure {
+		margin-inline: 0;  /* browsers indent figures by 40px */
+	}
+	#content-body figure svg {
+		width: 100%;
+		height: auto;
+	}
+	/* Chart text stays 12px on screen however far the chart shrinks (functions.ts) */
+	#content-body figure svg text {
+		font-size: calc(12px * var(--svg-scale, 1));
+	}
+	#content-body table {
+		width: 100%;
+	}
+}
+/* Math (KaTeX). #content-body outranks KaTeX's stylesheet, which loads later */
+#content-body .katex {
+	color: var(--color-gray-dark);
+	font-size: 1em;  /* Same size as its sentence */
+}
+.katex-display {
+	font-size: 0.96rem;  /* 20% above paragraph text */
+	overflow-x: auto;  /* Wide equations scroll sideways on phones */
+	overflow-y: hidden;
+	padding: 0.25em 0;
+}
 a,
 .webapp-modal__link {
-	color: var(--color-orange);
+	color: var(--color-orange-dark);
 	-moz-text-decoration-color: var(--color-gray-light);
 		-webkit-text-decoration-color: var(--color-gray-light);
 		text-decoration-color: var(--color-gray-light);
@@ -194,10 +253,10 @@ a:hover,
 a:focus,
 .webapp-modal__link:hover,
 .webapp-modal__link:focus {
-	color: var(--color-orange-light);
-	-moz-text-decoration-color: var(--color-orange-light);
-		-webkit-text-decoration-color: var(--color-orange-light);
-		text-decoration-color: var(--color-orange-light);
+	color: var(--color-orange);
+	-moz-text-decoration-color: var(--color-orange);
+		-webkit-text-decoration-color: var(--color-orange);
+		text-decoration-color: var(--color-orange);
 	-moz-text-decoration-style: solid;
 		-webkit-text-decoration-style: solid;
 		text-decoration-style: solid;
@@ -214,7 +273,7 @@ pre > code * {
 }
 pre:not(.julia):not(.python):not(.r):not(.sql):not(.html):not(.javascript):not(.js):not(.css):not(.gherkin):not(.cpp):not(.c):not(.cuda):not(.bash):not(.shell):not(.json):not(.yaml) > code,
 pre:not(.julia):not(.python):not(.r):not(.sql):not(.html):not(.javascript):not(.js):not(.css):not(.gherkin):not(.cpp):not(.c):not(.cuda):not(.bash):not(.shell):not(.json):not(.yaml) > code * {
-	background: var(--color-off-white) !important;
+	background: var(--color-white) !important;
 	color: #777 !important;
 	font-style: italic !important;
 }
@@ -559,6 +618,9 @@ html.nav-open body {
 	p {
 		font-size: 0.76rem;
 		line-height: 1.52rem;
+	}
+	.katex-display {
+		font-size: 0.912rem;
 	}
 	.container {
 		margin-right: 2rem;

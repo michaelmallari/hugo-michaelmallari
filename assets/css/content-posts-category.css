@@ -295,29 +295,28 @@ content: 'Featured Thought';
 
 
 
-.lazy-bg {
-    background-color: #f0f0f0;
-    position: relative;
+/* Lazy loading (js/lazy-thumbs.ts): no image, gray filter or download until the
+   card is near the screen. Without JavaScript the images load as usual */
+.posts-list .post-thumb {
+	position: relative;
 }
-
-.lazy-bg::after {
-    content: '';
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 30px;
-    height: 30px;
-    margin: -15px 0 0 -15px;
-    border: 3px solid #ddd;
-    border-top-color: #666;
-    border-radius: 50%;
-    animation: spin 0.8s linear infinite;
+.posts-list .post-thumb md-circular-progress {
+	display: none;
+	position: absolute;
+	inset: 0;
+	margin: auto;
+	--md-circular-progress-four-color-active-indicator-one-color: var(--color-blue);
+	--md-circular-progress-four-color-active-indicator-two-color: var(--color-blue-light);
+	--md-circular-progress-four-color-active-indicator-three-color: var(--color-blue);
+	--md-circular-progress-four-color-active-indicator-four-color: var(--color-blue-light);
 }
-
-.lazy-bg.lazy-loaded::after {
-    display: none;
-}
-
-@keyframes spin {
-    to { transform: rotate(360deg); }
+@media (scripting: enabled) {
+	.posts-list > article a .post-thumb:not(.lazy-loaded) {
+		background-image: none !important;
+		background-color: var(--color-off-white);
+		filter: none;
+	}
+	.posts-list .post-thumb:not(.lazy-loaded) md-circular-progress {
+		display: inline-flex;
+	}
 }

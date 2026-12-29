@@ -67,10 +67,11 @@
 							{{ if ge (len .) 1 }}
 								{{ $cta := index . 0 }}
 								{{ with $cta.url }}
-								<a href="{{ . }}" class="btn btn-primary">
+								<md-filled-button href="{{ . }}" class="btn footer-cta">
+									{{ with $cta.icon }}<i slot="icon" class="{{ . }}" aria-hidden="true"></i>{{ end }}
 									{{ $cta.copy }}
-									{{ with $cta.icon }}&nbsp;<i class="{{ . }}"></i>{{ end }}
-								</a>
+								</md-filled-button>
+								<script type="module" src="{{ "js/md-web.min.js" | relURL }}"></script>
 								{{ end }}
 							{{ end }}
 						{{ end }}
@@ -136,7 +137,7 @@
 
 
 
-		{{- $scripts := slice "js/functions.ts" "js/aside-feed.ts" }}
+		{{- $scripts := slice "js/functions.ts" "js/aside-feed.ts" "js/lazy-thumbs.ts" }}
 		{{- if .IsHome }}{{ $scripts = $scripts | append "js/posts-sticky.ts" }}
 		{{- else if .IsSection }}{{ $scripts = $scripts | append "js/posts-category.ts" }}{{ end }}
 		{{- range $scripts }}

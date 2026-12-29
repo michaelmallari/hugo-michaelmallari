@@ -18,7 +18,7 @@
 							{{- /* bylineNotes: a key into site params.bylineNotes (e.g. "migrated"), so shared notes live once in the site config; any other value is shown as written. */ -}}
 							{{- $bylineNotes := .Params.bylineNotes -}}
 							{{- with $bylineNotes }}{{ with site.Params.bylineNotes }}{{ with index . (lower $bylineNotes) }}{{ $bylineNotes = . }}{{ end }}{{ end }}{{ end }}
-							<div class="byline-notes">{{ with $bylineNotes }}{{ . }}{{ end }} {{ if .Params.postImageSrc }}Photo Credit: <a href="{{ .Params.postImageSrc }}" target="_blank" rel="noopener">{{ .Params.postImageSrc }}<span class="sr-only"> (opens in a new tab)</span></a>{{ end }}</div>
+							<div class="byline-notes">{{ with $bylineNotes }}{{ . }}{{ end }} {{ with .Params.postImageSrc | default .Params.imageSource }}{{ if hasPrefix . "http" }}Photo Credit: <a href="{{ . }}" target="_blank" rel="noopener">{{ . }}<span class="sr-only"> (opens in a new tab)</span></a>{{ else }}{{ . }}{{ end }}{{ end }}</div>
 						</div>
 
 {{- .Content -}}

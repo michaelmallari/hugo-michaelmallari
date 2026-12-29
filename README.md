@@ -58,7 +58,17 @@ For a site whose web apps call a server that sleeps when idle, set `params.warmU
 
 ## Material Design 3 in web apps
 
-Web apps in the modal use Google's [Material Web](https://github.com/material-components/material-web) components, never imitations. The bundle is built from `vendor/md-web.js` with `npm install && npm run vendor:md` into `static/js/md-web.min.js`, which is committed. Material Web is in maintenance mode, so the version is pinned.
+Forms and components use Google's [Material Web](https://github.com/material-components/material-web) components, never imitations. The bundle (every stable component) is built from `vendor/md-web.js` with `npm install && npm run vendor:md` into `static/js/md-web.min.js`, which is committed. Material Web is in maintenance mode, so the version is pinned.
+
+## D3 for data visualization
+
+`static/js/d3.min.js` is the official D3 7.9.0 build, committed so sites never install it. A page that draws a chart loads it with a `<script>` tag and uses the global `d3`.
+
+Charts fill their container on phones and tablets, and their text stays 12px there. Draw each as an `<svg viewBox>` inside a `<figure>`, and leave margins wide enough for that text on a 320px screen.
+
+## Material Symbols
+
+Every icon ships with the theme as the Outlined font from [Google Fonts](https://fonts.google.com/icons), `static/fonts/material-symbols-outlined.woff2` (Apache 2.0). Load `js/md-web.min.js` and write `<md-icon>play_arrow</md-icon>`.
 
 ## UTM tags
 

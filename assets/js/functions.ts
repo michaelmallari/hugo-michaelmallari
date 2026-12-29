@@ -195,3 +195,19 @@
   onResize(updateLayout);
   window.addEventListener('scroll', onScroll, { passive: true });
 })();
+
+// Charts scale like pictures, so their text shrinks on small screens. Publish each
+// chart's shrink factor as --svg-scale; base.css uses it to keep the text readable.
+(() => {
+  if (!('ResizeObserver' in window)) return;
+  const observer = new ResizeObserver((entries) => {
+    entries.forEach(({ target }) => {
+      target.querySelectorAll<SVGSVGElement>('svg[viewBox]').forEach((svg) => {
+        const shown = svg.getBoundingClientRect().width;
+        if (shown) svg.style.setProperty('--svg-scale', String(svg.viewBox.baseVal.width / shown));
+      });
+    });
+  });
+  // A figure also resizes when its chart is first drawn into it
+  document.querySelectorAll('#content-body figure').forEach((figure) => observer.observe(figure));
+})();
