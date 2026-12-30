@@ -280,12 +280,40 @@ md-slider {
 #content-body figure svg text {
 	font-size: calc(12px * var(--svg-scale, 1));
 }
+/* Interactive D3 charts (figure.chart): a dashed reference and a solid result,
+   so color is not the only cue, with Material controls in the series color */
+figure.chart {
+	--md-ref-typeface-plain: var(--font-sans-serif);
+}
+figure.chart svg { display: block; width: 100%; height: auto; }
+figure.chart .reference { fill: none; stroke: var(--color-gray-medium); stroke-dasharray: 6 4; }
+figure.chart .result { fill: none; stroke: var(--viz-1); stroke-width: 2.5; }
+figure.chart .marker { fill: var(--viz-1); }
+figure.chart .jumper { fill: var(--color-orange); }
+figure.chart .chart-label { text-align: center; margin: 0.8rem 0 0; }
+figure.chart md-slider { display: block; --md-sys-color-primary: var(--viz-1); }
+/* Center from outside; the button keeps Material's own layout */
+figure.chart .chart-action { text-align: center; }
+figure.chart md-filled-button { --md-sys-color-primary: var(--viz-1); }
+figure.chart md-icon { font-variation-settings: 'FILL' 1; }
+/* A value pinned to the plot's top right: chart text on the readout's background color */
+figure.chart .chart-plot { position: relative; }
+#content-body figure.chart .chart-overlay {
+	position: absolute;
+	top: 0;
+	right: 3.75%;  /* the chart's right margin */
+	margin: 0;
+	font-size: 12px;  /* same as the chart's other text */
+	line-height: normal;
+	padding: 0.2rem 0.4rem;
+	background-color: var(--color-gray-light);
+}
 #content-body table {
 	width: 100%;
 }
 /* Math (KaTeX). #content-body outranks KaTeX's stylesheet, which loads later */
 #content-body .katex {
-	color: var(--color-gray-dark);
+	color: inherit;  /* White in a table header, dark in a sentence */
 	font-size: 1em;  /* Same size as its sentence */
 }
 .katex-display {
