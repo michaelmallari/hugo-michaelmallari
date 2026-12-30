@@ -560,7 +560,7 @@ html.nav-open body {
 }
 @media (min-width: 390px) and (max-width: 413px) {
 	html {
-		font-size: 17.4px;
+		font-size: 18px;
 	}
 }
 @media (max-width: 413px) {
@@ -571,21 +571,19 @@ html.nav-open body {
 
 }
 @media (min-width: 414px) and (max-width: 429px) {
-	html {
-		font-size: 18px;
-	}
+
 }
 @media (max-width: 429px) {
 
 }
 /*  iPhone 14 Pro Max (430 px)  */
 @media (min-width: 430px) {
-
+	html {
+		font-size: 19px;
+	}
 }
 @media (min-width: 430px) and (max-width: 506px) {
-	html {
-		font-size: 18px;
-	}
+
 }
 @media (max-width: 506px) {
 
@@ -611,7 +609,7 @@ html.nav-open body {
 }
 @media (min-width: 507px) and (max-width: 550px) {
 	html {
-		font-size: 15px;
+		font-size: 17px;
 	}
 	.category {
 		font-size: 0.52rem;
@@ -626,7 +624,7 @@ html.nav-open body {
 }
 @media (min-width: 551px) and (max-width: 677px) {
 	html {
-		font-size: 17.8px;
+		font-size: 18px;
 	}
 }
 @media (max-width: 677px) {
@@ -735,7 +733,7 @@ html.nav-open body {
 }
 @media (min-width: 1112px) {
 	html {
-		font-size: 14.75px;
+		font-size: 16px;
 	}
 	.hr-major,
 	.hr-minor {
@@ -747,7 +745,7 @@ html.nav-open body {
 }
 @media (min-width: 1200px) {
 	html {
-		font-size: 16px;
+		font-size: 17px;
 	}
 }
 @media (min-width: 1366px) {
