@@ -112,7 +112,7 @@ PMS 5445 C #b7c9d3 (RGB: 183, 201, 211)
 
 }
 html {
-	font-size: 15px;
+	font-size: 13.8px;
 }
 body {
 	background: var(--color-off-white);
@@ -544,31 +544,33 @@ html.nav-open body {
 }
 /*  iPhone 6, 7, 8, SE, X (375 px)  */
 @media (min-width: 375px) {
-
+	html {
+		font-size: 16.2px;
+	}
 }
 @media (min-width: 375px) and (max-width: 389px) {
-	html {
-		font-size: 17.4px;
-	}
+
 }
 @media (max-width: 389px) {
 
 }
 /*  iPhone 12 Pro  */
 @media (min-width: 390px) {
-
+	html {
+		font-size: 17px;
+	}
 }
 @media (min-width: 390px) and (max-width: 413px) {
-	html {
-		font-size: 18px;
-	}
+
 }
 @media (max-width: 413px) {
 
 }
 /*  iPhone 6+, 7+, 8+, XR (320 px)  */
 @media (min-width: 414px) {
-
+	html {
+		font-size: 17.8px;
+	}
 }
 @media (min-width: 414px) and (max-width: 429px) {
 
@@ -579,7 +581,7 @@ html.nav-open body {
 /*  iPhone 14 Pro Max (430 px)  */
 @media (min-width: 430px) {
 	html {
-		font-size: 19px;
+		font-size: 18.8px;
 	}
 }
 @media (min-width: 430px) and (max-width: 506px) {
