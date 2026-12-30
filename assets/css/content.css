@@ -166,16 +166,6 @@ width: 100% !important;
 	border-top: solid 0.2rem var(--color-green);
 	color: var(--color-white);
 }
-div[id^="appendix-"] p,
-div[id^="appendix-"] li {
-	font-size: 0.68rem;
-	line-height: 1.29rem;  /*  Font size * 1.5  */
-	margin: 0rem 0rem 1.12rem 0rem;
-}
-div[id^="appendix-"] li {
-	margin: 0rem 0rem 1.12rem -1.32rem !important;
-	padding: 0rem 0rem 0rem 0.32rem !important;
-}
 div[id^="appendix-"] li strong {
 	font-weight: 700 !important;
 }
