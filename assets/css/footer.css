@@ -329,6 +329,11 @@ body#landing #footer #handcrafted {
 	#footer #brands {
 		grid-template-columns: repeat(3, 1fr);
 	}
+	/* Headshot as wide as one brand box: three columns, two 0.2rem gaps */
+	#footer #bio-lead .headshot {
+		max-width: none;
+		width: calc((100% - 0.4rem) / 3);
+	}
 }
 @media (max-width: 550px) {
 
@@ -500,9 +505,11 @@ body#landing #footer #handcrafted {
 		flex: 1;
 	}
 	#footer #bio-lead .headshot {
-		flex: 0 0 30%;
+		/* As wide as one brand box: six columns across a row that bleeds
+		   7.4rem past each side, less five 0.2rem gaps */
+		flex: 0 0 calc((100% + 13.8rem) / 6);
 		margin: 0px;
-		max-width: 12rem;
+		max-width: none;
 		order: 1;
 		position: relative;
 	}
