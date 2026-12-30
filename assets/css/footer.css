@@ -75,6 +75,29 @@
 	color: var(--color-blue);
 }
 
+/* First bio paragraph with the headshot floated right, so the text wraps under
+   it. 7.5rem is about five lines of text, which keeps it shorter than the
+   paragraph. From 981px the two sit side by side instead (below). */
+#footer #bio-lead {
+	display: flow-root;
+	margin-bottom: 1.8rem;
+}
+#footer #bio-lead p {
+	margin: 0px;
+}
+#footer #bio-lead .headshot {
+	float: right;
+	margin: 0.4rem 0rem 0.4rem 1.2rem;
+	max-width: 7.5rem;
+	width: 40%;
+}
+#footer #bio-lead .headshot img {
+	border-radius: 8px;
+	display: block;
+	height: auto;
+	width: 100%;
+}
+
 
 #footer #brands {
 	display: grid;
@@ -272,7 +295,24 @@ body#landing #footer #handcrafted {
 
 }
 @media (max-width: 506px) {
-
+	/* Phones: justified bio, hyphenated to limit gaps between words */
+	#footer #boilerplate p {
+		hyphens: auto;
+		text-align: justify;
+	}
+	/* Phones: a narrower 4:5 portrait crop (three quarters of the width above),
+	   weighted right to keep the face centered */
+	#footer #bio-lead .headshot {
+		float: left;
+		margin: 0.4rem 1.2rem 0.4rem 0rem;
+		max-width: 5.625rem;
+		width: 30%;
+	}
+	#footer #bio-lead .headshot img {
+		aspect-ratio: 4 / 5;
+		object-fit: cover;
+		object-position: 75% center;
+	}
 }
 
 
@@ -449,6 +489,30 @@ body#landing #footer #handcrafted {
 	#footer #boilerplate h2 {
 		font-size: 1.54rem;
 		line-height: 2.2rem;
+	}
+	/* Side by side: the image is out of the flow, so the paragraph alone sets
+	   the row's height, and its box shrinks to the picture to keep the corners */
+	#footer #bio-lead {
+		display: flex;
+		gap: 1.2rem;
+	}
+	#footer #bio-lead p {
+		flex: 1;
+	}
+	#footer #bio-lead .headshot {
+		flex: 0 0 30%;
+		margin: 0px;
+		max-width: 12rem;
+		order: 1;
+		position: relative;
+	}
+	#footer #bio-lead .headshot img {
+		max-height: 100%;
+		max-width: 100%;
+		position: absolute;
+		right: 0px;
+		top: 0px;
+		width: auto;
 	}
 	#footer #brands {
 		grid-template-columns: repeat(6, 1fr);

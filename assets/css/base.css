@@ -196,12 +196,25 @@ md-filled-button {
 	--md-filled-button-container-shape: 25em;
 	--md-filled-button-label-text-font: var(--font-sans-serif);
 	--md-filled-button-label-text-size: 0.8rem;
-	--md-filled-button-label-text-weight: 600;
+	--md-filled-button-label-text-weight: 700;
 	--md-filled-button-leading-space: 1.64rem;
 	--md-filled-button-trailing-space: 1.64rem;
 	--md-filled-button-with-leading-icon-leading-space: 1.2rem;
 	--md-filled-button-with-leading-icon-trailing-space: 1.64rem;
 	letter-spacing: -0.008rem;
+}
+/* Bold labels on the other Material buttons too (their default is 500) */
+md-elevated-button {
+	--md-elevated-button-label-text-weight: 700;
+}
+md-filled-tonal-button {
+	--md-filled-tonal-button-label-text-weight: 700;
+}
+md-outlined-button {
+	--md-outlined-button-label-text-weight: 700;
+}
+md-text-button {
+	--md-text-button-label-text-weight: 700;
 }
 md-filled-button.footer-cta {
 	--md-sys-color-primary: var(--color-orange);
@@ -447,7 +460,7 @@ button.btn {
 	display: inline-block;
 	border-radius: 25em;
 	font-size: 0.8rem;
-	font-weight: 600 !important;
+	font-weight: 700 !important;
 	letter-spacing: -0.008rem !important;
 	padding: 0.64rem 1.64rem;
 	text-decoration: none;

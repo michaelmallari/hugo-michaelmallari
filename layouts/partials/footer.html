@@ -30,11 +30,14 @@
 
 						<span class="hr-major"></span>
 
-						{{ with .Site.Params.footer.paragraph1 }}
-						<p>{{ . }}</p>
-						{{ else }}
-						<p>[Placeholder]</p>
-						{{ end }}
+						<div id="bio-lead">
+							<div class="headshot"><img src="{{ "img/headshot.jpg" | relURL }}" alt="{{ $.Site.Params.author }}" width="365" height="365" loading="lazy"></div>
+							{{ with .Site.Params.footer.paragraph1 }}
+							<p>{{ . }}</p>
+							{{ else }}
+							<p>[Placeholder]</p>
+							{{ end }}
+						</div>
 
 						{{ with .Site.Params.footer.paragraph2 }}
 						<p>{{ . }}</p>
